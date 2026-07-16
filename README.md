@@ -374,6 +374,35 @@ not peak model quality.
 These behaviors are part of the app reality and are relevant for API, UI, and
 non-deterministic testing scenarios.
 
+## Testing Solution
+
+A testing framework was built on top of this app using **Playwright +
+TypeScript** as a single runner across four layers: unit, API/contract,
+browser-driven E2E, and a non-deterministic LLM-quality evaluation suite.
+
+Quickstart (from a fresh clone, after `npm install`):
+
+```bash
+npx playwright install chromium   # one-time browser install
+
+npm test              # unit + API — fast, deterministic, no Ollama needed
+npm run test:e2e      # browser UI tests, network mocked, no Ollama needed
+npm run test:smoke    # one real round-trip through the real backend + Ollama
+npm run test:llm-eval # non-deterministic quality/consistency checks
+npm run test:all      # everything, local-only
+```
+
+Deterministic checks (unit/API/E2E) and non-deterministic checks
+(smoke/LLM-eval) are kept structurally separate — different Playwright
+config files and npm scripts — rather than mixed together, since only the
+former is safe to run without a live model.
+
+Full write-up — what was implemented, why, how non-determinism was handled,
+current coverage, and known limitations — is in
+**[`TESTING.md`](./TESTING.md)**. The design process and industry research
+behind the non-determinism strategy is in
+**[`TESTING_PLAN.md`](./TESTING_PLAN.md)**.
+
 ## Challenge instructions
 
 This repository is the base app for a testing challenge.
