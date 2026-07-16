@@ -1,10 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-/**
- * Real backend, real Ollama, no mocking. Excluded from the default e2e run
- * (see the `test:smoke` vs `test:e2e` npm scripts) since it needs Ollama up
- * with OLLAMA_MODEL pulled, which CI doesn't have.
- */
+// Real backend + real Ollama, no mocking; run via `test:smoke`, not in CI.
 test("@smoke a real message round-trips through Ollama and renders", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("message").fill("Say hello in one short sentence.");

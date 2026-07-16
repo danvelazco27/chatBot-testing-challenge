@@ -2,10 +2,7 @@ import { test, expect } from "@playwright/test";
 import { HALLUCINATION_PROMPTS } from "./fixtures/prompts";
 
 const RUNS = 5;
-// Lower threshold than relevance/format: this is an explicitly weaker,
-// best-effort heuristic check (substring/regex against a small local
-// model), not embedding similarity or an LLM judge. See TESTING.md.
-const PASS_THRESHOLD = 3;
+const PASS_THRESHOLD = 3; // lower than relevance/format: a weaker, best-effort heuristic check
 
 for (const { id, prompt, description, check } of HALLUCINATION_PROMPTS) {
   test(`[${id}] ${description} — passes >= ${PASS_THRESHOLD}/${RUNS} runs`, async ({ request }) => {

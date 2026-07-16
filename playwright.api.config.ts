@@ -1,9 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-/**
- * Backend contract tests. Each test boots createApp() itself on an ephemeral
- * port with an injected `generate`, so this suite never touches Ollama.
- */
+// Backend contract tests; each boots createApp() with an injected `generate`, no Ollama needed.
 export default defineConfig({
   testDir: "./tests/api",
   fullyParallel: true,

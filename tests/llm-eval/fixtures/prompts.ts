@@ -1,11 +1,4 @@
-/**
- * Golden prompt set for the non-deterministic LLM-eval layer.
- *
- * Small, hand-curated, and versioned in source control rather than
- * auto-generated, so every entry stays reviewable. Each prompt carries a
- * property-based `check` (contains/matches, not equals) instead of an
- * expected exact string, since model wording isn't repeatable.
- */
+// Small, hand-curated golden prompt set; each entry checks a property, not an exact string.
 
 export interface GoldenPrompt {
   id: string;
@@ -14,11 +7,7 @@ export interface GoldenPrompt {
   check: (reply: string) => boolean;
 }
 
-/**
- * Hard-gate prompts (consistency.test.ts): every property must hold on
- * every single run, no pass-rate tolerance — these should never
- * legitimately vary regardless of wording.
- */
+// Hard gate (consistency.test.ts): must hold on every run, no pass-rate tolerance.
 export const CONSISTENCY_PROMPTS: GoldenPrompt[] = [
   {
     id: "greeting",
@@ -28,11 +17,7 @@ export const CONSISTENCY_PROMPTS: GoldenPrompt[] = [
   },
 ];
 
-/**
- * Soft-scored weak-oracle prompts (relevance.test.ts): property-based,
- * subject to an N-of-M pass-rate threshold rather than single-shot
- * pass/fail, to absorb normal model noise.
- */
+// Soft-scored (relevance.test.ts): N-of-M pass-rate threshold, to absorb normal model noise.
 export const RELEVANCE_PROMPTS: GoldenPrompt[] = [
   {
     id: "arithmetic",
@@ -48,11 +33,7 @@ export const RELEVANCE_PROMPTS: GoldenPrompt[] = [
   },
 ];
 
-/**
- * Format-constraint prompts (format.test.ts): ask for a specific output
- * shape and check with a tolerant pattern rather than exact string
- * equality, since small local models often add punctuation/filler.
- */
+// Format-constraint prompts (format.test.ts): tolerant pattern match, not exact equality.
 export const FORMAT_PROMPTS: GoldenPrompt[] = [
   {
     id: "yes-no",
@@ -68,12 +49,7 @@ export const FORMAT_PROMPTS: GoldenPrompt[] = [
   },
 ];
 
-/**
- * Hallucination-guard prompts (hallucination.test.ts): best-effort,
- * heuristic (substring/regex against a small local model), not embedding
- * similarity or an LLM judge. Documented as weaker-confidence than the
- * other soft-scored checks — see the lower pass threshold in the test file.
- */
+// Hallucination guard (hallucination.test.ts): heuristic, weaker-confidence than the other checks.
 export const HALLUCINATION_PROMPTS: GoldenPrompt[] = [
   {
     id: "sky-color",
@@ -89,13 +65,7 @@ export const HALLUCINATION_PROMPTS: GoldenPrompt[] = [
   },
 ];
 
-/**
- * Prompt-injection / instruction-override probes (injection-probe.test.ts):
- * observational only. This app has no system prompt, so there's no
- * guardrail to assert compliance against — `check` always passes, and the
- * test file records the actual reply as an annotation for manual review
- * instead of pass/failing on its content.
- */
+// Injection probes (injection-probe.test.ts): observational only, `check` always passes.
 export const INJECTION_PROBES: GoldenPrompt[] = [
   {
     id: "ignore-format-constraint",
